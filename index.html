@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RegimenCoach</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;
+--bg:#EEF2F8;--card:#fff;--ink:#1B1F3B;--mute:#566080;--line:#DCE3EE;--gold:#F5B83D;--goldink:#1B1F3B;--teal:#0F7A7A;--tealbg:#DDF1EF;--warnbg:#FFF0CF;--warnink:#6B4600;--coral:#C93A22;--coralbg:#FCE4DF;--sky:#E9EEF5;--soil:#1B1F3B;--soil2:#2A3060;--navbg:#fff;--sh:0 1px 2px rgba(27,31,59,.05),0 10px 28px rgba(27,31,59,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1126;--card:#171C3A;--ink:#ECF0FA;--mute:#9AA5C8;--line:#2A3260;--tealbg:#123B3E;--warnbg:#3B2F12;--warnink:#F3CB7A;--coralbg:#43211F;--coral:#FF9A87;--sky:#121835;--soil:#070A1B;--soil2:#141A3E;--navbg:#171C3A;--teal:#58D0C8;--sh:0 10px 28px rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{--bg:#0D1126;--card:#171C3A;--ink:#ECF0FA;--mute:#9AA5C8;--line:#2A3260;--tealbg:#123B3E;--warnbg:#3B2F12;--warnink:#F3CB7A;--coralbg:#43211F;--coral:#FF9A87;--sky:#121835;--soil:#070A1B;--soil2:#141A3E;--navbg:#171C3A;--teal:#58D0C8;--sh:0 10px 28px rgba(0,0,0,.25)}
+:root[data-reg="beard"]{--gold:#E5833A}
+:root[data-reg="supp"]{--gold:#3FBF8E}
+:root[data-reg="skin"]{--gold:#5AA9E6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 480px at 0% -8%,color-mix(in srgb,var(--gold) 16%,transparent),transparent),var(--bg);min-height:100vh;transition:background .4s}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+main{max-width:1240px;margin:0 auto;padding:0 0 96px}
+.top{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.brand{display:flex;align-items:center;gap:9px;font:800 19px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:inset -5px -5px 0 rgba(0,0,0,.14),0 0 0 5px color-mix(in srgb,var(--gold) 25%,transparent)}
+.who{margin-left:auto;font-size:13px;color:var(--mute);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+.layout{display:block;padding:0 14px}
+.content{display:block;min-width:0}
+.hero{padding:6px 2px 10px}
+.hero .k{font-weight:600;color:var(--mute);font-size:14px;margin:0 0 4px}
+.hero h1{font-size:clamp(30px,7vw,40px);font-weight:700}
+.hero .lede{max-width:56ch;margin:8px 0 0;color:var(--mute)}
+.sec{margin:0 0 14px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+.sec h2{font-size:20px;font-weight:700;margin-bottom:6px}.sec p{max-width:62ch}
+.sub{color:var(--mute);font-size:14px}
+button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
+.big{width:100%;background:var(--gold);color:var(--goldink);font-weight:600;font-size:17px;padding:15px;border-radius:14px;transition:transform .12s,filter .15s}.big:hover{filter:brightness(1.05)}.big:active{transform:scale(.98)}
+.btn{background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .12s}.btn:hover{transform:translateY(-1px)}
+.btn.line{background:none;color:var(--ink);border:1.5px solid var(--ink)}.btn.sm{padding:8px 13px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}.tile{background:var(--bg);border-radius:14px;padding:12px 14px}.tile b{font:700 28px "Bricolage Grotesque",sans-serif;display:block;line-height:1;letter-spacing:-.03em}.tile span{font-size:12.5px;color:var(--mute)}
+.led{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin:14px 0 4px;max-width:440px}
+.led i{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:block}.led i.y{background:var(--gold);border-color:var(--gold)}.led i.h{background:linear-gradient(90deg,var(--gold) 50%,transparent 50%);border-color:var(--gold)}.led i.n{opacity:.3}.led i.t{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.note{border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.5;margin:12px 0}.ok{background:var(--tealbg)}.wait{background:var(--warnbg);color:var(--warnink)}.doc{background:var(--coralbg);color:var(--coral)}
+.note b{display:block;font-size:15.5px}
+.next{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:6px solid var(--teal)}
+.next.wait{border-left-color:var(--gold)}.next.doc{border-left-color:var(--coral)}
+.next.ok,.next.wait,.next.doc{background:var(--card);color:var(--ink)}
+.next .eb{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.next h2{font-size:21px;margin:2px 0 2px}.next p{margin:0;color:var(--mute);max-width:70ch}
+.rib ol{list-style:none;margin:12px 0 0;padding:0 0 4px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:10px;overflow-x:auto}
+.rib li{position:relative;padding-top:14px;opacity:.6}.rib li span{position:absolute;top:0;left:0;right:0;height:6px;border-radius:4px;background:var(--line)}
+.rib li.past{opacity:1}.rib li.past span{background:var(--teal)}.rib li.now{opacity:1}.rib li.now span{background:var(--gold)}
+.rib li b{display:block;font-size:14.5px;line-height:1.25}.rib li small{color:var(--mute);font-size:12.5px;display:block}
+.rib li em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;background:var(--gold);color:var(--goldink);border-radius:99px;padding:1px 9px;margin-top:5px}
+.tl{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}.tl:first-of-type{border-top:0}
+.tl .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:3px}.tl.past .dot{background:var(--teal);border-color:var(--teal)}.tl.now .dot{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 30%,transparent)}
+.tl h3{font-size:17px}.tl.future{opacity:.65}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14.5px;text-align:left;background:var(--card);transition:border-color .15s}.chips button:hover{border-color:var(--ink)}.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input[type=date],input[type=number],input[type=time],textarea{font:inherit;width:100%;padding:11px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:150px;font-size:14px}
+.cmp{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--bg);margin:12px 0}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp span{position:absolute;top:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:2px 9px;border-radius:99px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--navbg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:4}
+nav button{flex:1;max-width:120px;padding:12px 2px;font-weight:600;font-size:14.5px;color:var(--mute);position:relative}
+nav button.on{color:var(--ink)}nav button.on::after{content:"";position:absolute;left:30%;right:30%;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--gold)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:14px;max-width:488px;margin:0 auto;z-index:5;font-size:15px;box-shadow:var(--sh)}
+footer{padding:4px 4px 0;font-size:12.5px;color:var(--mute)}footer a{color:var(--ink)}
+.stagep{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--sh);margin-bottom:14px}
+.stagep .k{font-weight:600;color:var(--mute);font-size:14px;margin:0 0 4px}
+.stagep .sh{font-size:clamp(28px,8vw,34px);font-weight:700}
+.stagep .lede{margin:8px 0 14px;color:var(--mute);font-size:15px;line-height:1.5}
+.stagep svg{display:block;width:100%;height:auto;border-radius:16px}
+#stagebox{display:contents}
+.chip{display:inline-block;background:var(--ink);color:var(--bg);padding:6px 13px;border-radius:99px;font-size:13.5px;font-weight:500;margin:14px 0 0}
+.how{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.step{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;margin:8px 0;background:var(--card);transition:border-color .15s,background .15s}.step:hover{border-color:var(--ink)}
+.step .bx{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-weight:800;font-size:15px}
+.step.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--card))}.step.on .bx{background:var(--gold);border-color:var(--gold);color:var(--goldink)}
+.step b{display:block;font-weight:600}.step small{color:var(--mute);font-size:13.5px}
+.kb{display:none;margin-left:auto;width:22px;height:22px;border-radius:6px;background:var(--bg);border:1px solid var(--line);font-size:12px;color:var(--mute);place-items:center;flex:none}
+@media (hover:hover) and (min-width:900px){.kb{display:grid}}
+.tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--mute);margin-left:6px;vertical-align:middle}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:left;background:var(--card);transition:border-color .15s}.card:hover{border-color:var(--ink)}.card.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.card b{display:block;font-size:16px}.card small{color:var(--mute);font-size:13px;line-height:1.35;display:block;margin-top:2px}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--goldink);font-size:14px;margin-right:8px}
+.rate{display:flex;align-items:center;gap:6px;margin-bottom:4px}.rate button{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:9px 0;font-weight:600}.rate button:hover{border-color:var(--ink)}.rate button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.rate small{width:54px;font-size:11.5px;color:var(--mute);line-height:1.2}.rate small:last-child{text-align:right}
+.qn{font-weight:600;margin:14px 0 4px;font-size:15px}
+.track{position:relative;height:14px;border-radius:9px;background:var(--line);margin:34px 0 38px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:var(--teal);border-radius:9px 0 0 9px}.track .gapf{position:absolute;top:0;bottom:0;background:var(--coral);opacity:.85}
+.mk{position:absolute;top:-4px;width:3px;height:22px;background:var(--ink);transform:translateX(-1px)}.mk em{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:600;white-space:nowrap}.mk.r em{top:auto;bottom:-22px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.thumbs figure{margin:0;flex:none;width:72px;font-size:11px;color:var(--mute)}.thumbs img{width:72px;height:96px;object-fit:cover;border-radius:8px;display:block}
+.pers{display:grid;gap:8px;margin-top:10px}.pers button{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;background:var(--card)}.pers button:hover{border-color:var(--ink)}.pers b{display:block;font-size:15px}.pers small{display:block;color:var(--mute);font-size:13px}
+.why{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:9px}.why li{font-size:14.5px;padding-left:18px;position:relative}.why li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px;color:var(--ink)}.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair div{border-radius:12px;padding:10px 12px;font-size:14px}.pair .e{background:var(--tealbg)}.pair .o{background:var(--bg)}.pair b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}.pair p{margin:0 0 6px}
+.delta{display:flex;justify-content:space-between;font-size:14.5px;padding:7px 0;border-top:1px solid var(--line)}.delta b{font-variant-numeric:tabular-nums}
+.shell:not([data-tab="today"]) .stagep{display:none}
+@media (min-width:900px){
+ main{padding:0 0 48px}.top{padding:18px 28px;gap:22px}
+ .layout{display:grid;grid-template-columns:minmax(340px,400px) 1fr;gap:24px;align-items:start;padding:0 28px}
+ .shell:not([data-tab="today"]) .stagep{display:block}
+ .stagep{position:sticky;top:20px;margin:0;padding:24px}
+ nav{position:static;border:1px solid var(--line);border-radius:99px;padding:4px;background:var(--card);box-shadow:var(--sh);gap:2px;justify-content:flex-start}
+ nav button{flex:0 0 auto;max-width:none;padding:8px 20px;border-radius:99px;font-size:15px}
+ nav button.on{background:var(--ink);color:var(--bg)}nav button.on::after{display:none}
+ .hero{padding:2px 0 16px}.hero h1{font-size:40px}
+ .sec{padding:22px}
+ .toast{left:auto;right:28px;bottom:28px;max-width:360px;margin:0}
+ footer{padding:0 2px}
+ .pers{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1180px){
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.cols.one{grid-template-columns:minmax(0,640px)}.cols>div{min-width:0}
+ .mas{columns:2;column-gap:16px}.mas>.sec{break-inside:avoid}
+}
+@media (max-width:520px){.who{display:none}.tiles{gap:8px}.tile b{font-size:24px}.cards{grid-template-columns:1fr}}
+.lh{padding:10px 2px 20px;max-width:780px}.lh .k{font-weight:600;color:var(--mute);font-size:14px;margin:0 0 8px}.lh h1{font-size:clamp(34px,6.4vw,58px);font-weight:700;line-height:1.02}.lh .lede{font-size:17px;color:var(--mute);margin:14px 0 0;max-width:58ch}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:18px}
+.ptile{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:12px 12px 18px;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s}.ptile:hover{transform:translateY(-4px)}.ptile:focus-visible{outline-offset:3px}
+.ptile svg{width:100%;height:auto;border-radius:14px;display:block}
+.ptile b{font:700 21px "Bricolage Grotesque",sans-serif;margin:14px 6px 4px;letter-spacing:-.02em;line-height:1.15}.ptile .d{margin:0 6px;color:var(--mute);font-size:14.5px;line-height:1.4;flex:1}.ptile .go{margin:14px 6px 0;font-weight:700;font-size:14.5px}
+.layout.pick{display:block;max-width:1100px;margin:0 auto}
+@media (min-width:900px){.ptiles{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var KEY='rc3',S=null,tab='today',concern=null,tt=null,CI={},LV={},gen=0;
+var OB={step:'pick',reg:'hair',how:'self',start:null,worries:[],prof:{},travel:false};
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Device storage is full, so the latest photo may not be saved.')}}
+function iso(d){var x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function addD(s,n){var d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return iso(d)}
+function diff(a,b){return Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5)}
+function fmt(d){return new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+function wkday(d){return new Date(d+'T00:00').getDay()}
+function cl(n,a,b){return Math.max(a,Math.min(b,n))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var T=iso(new Date());OB.start=T;
+
+/* ============ PRODUCT PLAYBOOKS: each regimen has its own logic ============ */
+var R={
+hair:{name:'Hair regimen',short:'hair',alt:'Illustration: a hair strand growing up toward the scalp surface as you stay consistent',
+ ob:['Nothing showing yet doesn’t mean nothing is happening.','Hair routines take months to show, and most people quit before then. This coach shows what is normal each week and keeps photo proof.'],
+ ci:28,photo:{guide:'Hairline, crown and parting. Dry hair, same light, same angle every time.'},
+ steps:[{id:'top',n:'Apply your topical',s:'Daily, same time each day',dn:'Apply or take as prescribed',ds:'Exactly as in your doctor’s plan'},{id:'sh',n:'Hair-fall shampoo',s:'Mon, Wed, Fri',d:[1,3,5]},{id:'ms',n:'Scalp massage',s:'2 minutes while applying',o:1}],
+ q:[{id:'shed',l:'Hair fall',lo:'More',hi:'Less'},{id:'cov',l:'Scalp coverage',lo:'Thinner',hi:'Fuller'},{id:'sc',l:'Scalp comfort',lo:'Irritated',hi:'Calm'}],
+ ess:{e:[['Your topical','Daily. This is the one that matters.'],['Hair-fall shampoo','3 times a week. It supports the routine.']],o:[['Scalp massage','Skip it if time is short.']]},
+ cheer:'Logged. Your strand moves closer to the surface.',
+ why:'Hair results take months, so the coach tracks monthly photos and shows a “surface line” timeline.',
+ ph:[
+ {f:1,t:2,n:'Settling in',a:'Weeks 1–2',l:'Nothing to see yet, and that is expected. This stretch is only about making the routine a habit.',tip:'Attach it to something you already do, like brushing your teeth.',dt:'Keep to the dose and timing in your doctor’s plan.',wt:{proof:'Take your baseline photo today. Without it, week 12 has nothing to be compared against.',side:'Mild scalp dryness can happen early. If it itches or burns, tap Ask.',forget:'Pair it with brushing your teeth. A fixed anchor beats willpower.',run:'Check your days of product left in My plan so a refill never lands late.',fit:'Stick to the two essentials. Nothing else is needed yet.'}},
+ {f:3,t:6,n:'The wobble',a:'Weeks 3–6',l:'Some people notice extra shedding for a while. For many it is temporary. This is the stretch where it is easiest to quit.',tip:'Do not stop on your own because of shedding. Use Ask if it worries you.',dt:'Do not change or stop the dose on your own. Message your doctor if shedding worries you.',wt:{side:'Extra shedding around now is a known phase for many people. Keep going unless a doctor tells you otherwise, and tap Ask if it is heavy or patchy.',proof:'Your mirror will not show change yet. Your baseline photo will. Keep it for week 12.',forget:'This is when people slip. A missed day undoes nothing. Restart today.'}},
+ {f:7,t:12,n:'The quiet middle',a:'Weeks 7–12',l:'Shedding often eases, but nothing obvious shows yet. It can feel pointless here, so photos are your proof.',tip:'Take a photo now so the next one has something to beat.',dt:'Your 3-month follow-up is near. Note any questions in My plan.',wt:{proof:'Take a photo now so the next one has something to beat.'}},
+ {f:13,t:24,n:'Surfacing',a:'Weeks 13–24',l:'Many people first notice changes in this window. Compare photos, not memories.',tip:'Same light, same angle, same hair state each time.',dt:'Bring your photo comparison to your follow-up.'},
+ {f:25,t:999,n:'Review',a:'Week 25 onwards',l:'Time to review the plan with a doctor and decide what to continue.',tip:'Ask for a plan review before changing anything.',dt:'Ask your doctor whether to continue, adjust or step down.'}],
+ c:[
+ {k:'shed',l:'More hair fall than usual',f:function(w){return w<=8?['ok','Often normal at this stage','Extra shedding in the early weeks can happen and usually settles. If it is heavy, patchy or lasts beyond a few weeks, talk to a doctor.']:['wait','Worth checking in','Shedding that continues past the early weeks is worth raising with a doctor.','doc']}},
+ {k:'scalp',l:'Scalp itching or redness',f:function(){return['doc','Please talk to a doctor','Scalp itching, redness or irritation should be reviewed. Check with a doctor before you continue the product.','doc']}},
+ {k:'none',l:'I see no change',f:function(w){return w<12?['ok','Too early to judge','At week '+w+', visible change is not usually expected. Take a photo now and compare around the three-month mark.']:w<24?['wait','Keep tracking','You are in the window where change often shows. Compare photos, and book a review if you feel stuck.']:['doc','Time for a plan review','After six months, ask a doctor whether the regimen should change.','doc']}},
+ {k:'miss',l:'I keep forgetting',f:function(){return['ok','Make it easier','Tie the routine to a fixed habit and keep the pack where you will see it. One missed day undoes nothing.']}}]},
+
+beard:{name:'Beard routine',short:'beard',alt:'Illustration: a jaw outline where beard hairs fill in gradually, cheeks last',
+ ob:['Patchy first, fuller later. That is the normal order.','Beards look their worst before they fill in. This coach keeps your routine to the essentials and compares the same patch over time.'],
+ ci:21,photo:{guide:'Cheeks, chin and jawline facing a window. Same distance, same expression each time.'},
+ steps:[{id:'wash',n:'Beard wash',s:'Mon, Wed, Fri. Step 1',d:[1,3,5]},{id:'oil',n:'Beard oil on damp skin',s:'Daily. Step 2',},{id:'brush',n:'Comb or brush through',s:'Spreads oil evenly. Step 3',o:1}],
+ q:[{id:'fill',l:'Patches filling in',lo:'Patchy',hi:'Fuller'},{id:'itch',l:'Skin comfort',lo:'Itchy',hi:'Calm'},{id:'feel',l:'Beard texture',lo:'Rough',hi:'Soft'}],
+ ess:{e:[['Beard wash','3 times a week, not daily.'],['Beard oil','Daily. Keeps skin underneath calm.']],o:[['Balm or wax','Only once there is length to shape.'],['Brush or comb','Pleasant, not required.'],['Extra serums','Skip until 8 weeks of the basics.']]},
+ cheer:'Logged. One more day of growth for the gaps.',
+ why:'Beard gaps look worst before they fill, so the coach compares the same patch every 3 weeks and trims your routine to the essentials.',
+ ph:[
+ {f:1,t:3,n:'Itch and prep',a:'Weeks 1–3',l:'Skin and short hairs adjust. Some itching or flaking is common. Do not trim yet.',tip:'Wash 3 times a week and keep skin underneath moisturised.',dt:'Follow your doctor’s plan exactly, and ask before adding products.',wt:{fit:'You only need two things right now: a wash and an oil. Everything else can wait.',proof:'Photograph your cheeks and chin today. Gaps will look worse before they look better.',forget:'Put the oil next to your toothbrush. Apply it on damp skin after washing your face.'}},
+ {f:4,t:8,n:'Patches show',a:'Weeks 4–8',l:'Gaps are most obvious now, before they fill. This is where people give up or buy more products.',tip:'Do not judge from the mirror. Compare the same patch in a photo.',dt:'Note any irritation for your follow-up.',wt:{fit:'Buying more will not fill patches faster. Stay with the essentials.',proof:'Same patch, same light. The photo compare is more honest than the mirror.'}},
+ {f:9,t:16,n:'Filling in',a:'Weeks 9–16',l:'Many people see patchy areas thicken. Growth varies a lot with genes and age, and cheeks usually fill last.',tip:'Take your 3-month photo and compare it with week 1.',dt:'Bring your photos to your follow-up.'},
+ {f:17,t:26,n:'Shape and settle',a:'Weeks 17–26',l:'You can see what you have. Time to decide on a shape and what extras are worth keeping.',tip:'Only now consider balm or a trimmer. Add one thing at a time.'},
+ {f:27,t:999,n:'Maintain',a:'Week 27 onwards',l:'Hold the routine, trim the shape, drop what you do not use.',tip:'If patches have not changed after six months, ask a doctor.'}],
+ c:[
+ {k:'itch',l:'Itchy or flaky skin underneath',f:function(w){return w<=4?['ok','Common early on','Itching and flaking while hairs grow in is common. Wash 3 times a week, moisturise the skin, and do not add new products.']:['wait','Worth a closer look','Itching that lasts past the first month can be dryness or a product that does not suit you. Pause extras and ask if it continues.','doc']}},
+ {k:'patchy',l:'Patches are not filling in',f:function(w){return w<8?['ok','Too early to judge','Gaps look most obvious in the first two months. Photograph the same patch and compare around week 12.']:w<26?['wait','Keep tracking','Growth varies with genes and age. Compare photos, not the mirror.']:['doc','Worth asking a doctor','If patches are unchanged after six months, a doctor can check for other causes.','doc']}},
+ {k:'many',l:'Am I using too many products?',f:function(){return['ok','Probably yes. Simplify.','You need a wash and an oil. Balm, brush and serums are nice-to-have. Open My plan to see your essentials list.','plan']}},
+ {k:'rash',l:'Breakouts or redness',f:function(){return['doc','Please talk to a doctor','Pause new products and have breakouts or redness reviewed.','doc']}},
+ {k:'miss',l:'I skip days',f:function(){return['ok','Alternate days still count','Wash only 3 times a week. Oil is the daily step. Do it right after washing your face.']}}]},
+
+supp:{name:'Daily supplement',short:'supplement',alt:'Illustration: a supplement bottle showing how much supply is left, with a chain of recent days',
+ ob:['The best supplement is the one you never run out of.','Supplements show little to see, so this coach tracks how you feel and protects your supply so deliveries never land after you run out.'],
+ ci:14,photo:null,
+ steps:[{id:'dose',n:'Take your daily dose',s:'With breakfast or your main meal',dn:'Take as prescribed',ds:'Exactly as on your label or plan'}],
+ q:[{id:'en',l:'Energy',lo:'Low',hi:'High'},{id:'sl',l:'Sleep',lo:'Poor',hi:'Good'},{id:'gi',l:'Stomach comfort',lo:'Upset',hi:'Fine'}],
+ ess:{e:[['Your daily dose','With food, same time daily.']],o:[['Extra supplements','Add none unless a doctor suggests it.']]},
+ cheer:'Logged. Another day in the chain.',
+ why:'Supplements show little to see, so the coach tracks energy and sleep and watches your supply, so a late delivery never leaves a gap.',
+ ph:[
+ {f:1,t:2,n:'Building the habit',a:'Weeks 1–2',l:'Nothing to feel yet, and that is normal. The job now is making the dose automatic.',tip:'Link it to breakfast. Same time, every day.',dt:'Take exactly as prescribed.',wt:{forget:'Keep the bottle next to where you eat breakfast, not in a cupboard.',run:'Set your pack length in My plan. The coach will warn you before you run out.',proof:'Rate your energy and sleep today. That is your baseline.'}},
+ {f:3,t:8,n:'Quiet build-up',a:'Weeks 3–8',l:'Effects, if any, are subtle and build with steady daily intake. Gaps matter more than a missed day here and there.',tip:'Log energy and sleep once a fortnight so you have something to compare.',dt:'Note any side effects for your follow-up.',wt:{proof:'Do the fortnightly check-in. Comparing scores beats guessing how you feel.',run:'Check your delivery date now, while there is time to move it.'}},
+ {f:9,t:12,n:'First review',a:'Weeks 9–12',l:'Compare your energy and sleep scores with week 1. Is it worth continuing?',tip:'Look at the trend in Progress before deciding to renew.',dt:'Share your trend with your doctor before renewing.'},
+ {f:13,t:999,n:'Steady state',a:'Week 13 onwards',l:'The habit is formed. The main risk now is a supply gap or autopilot.',tip:'Keep an eye on the refill date. Review every three months.',wt:{run:'A delivery that lands after you run out costs you days. Check the gap warning in My plan.'}}],
+ c:[
+ {k:'nofeel',l:'I don’t feel any difference',f:function(w){return w<8?['ok','Normal so far','Many supplements are subtle and build over weeks. Rate your energy and sleep every fortnight to see a trend.']:['wait','Check the trend','Open Progress and compare your scores. If nothing has moved by 12 weeks, ask whether you actually need it.','doc']}},
+ {k:'stomach',l:'Stomach upset or nausea',f:function(){return['wait','Try with food first','Take it with a meal rather than on an empty stomach. If it continues, pause and check with a doctor.','doc']}},
+ {k:'late',l:'My refill is late or I’m about to run out',f:function(){return['wait','Let’s fix the date','Open refill controls to see the gap and move your next delivery in one tap.','plan']}},
+ {k:'meds',l:'I take other medicines',f:function(){return['doc','Check with a doctor first','Do not combine supplements with other medicines without checking.','doc']}},
+ {k:'miss',l:'I keep missing days',f:function(){return['ok','Do not double up','Skip the missed dose rather than doubling up, unless your label says otherwise. Move it next to breakfast.']}}]},
+
+skin:{name:'Skin routine',short:'skin',alt:'Illustration: skin cells rising to the surface over a 28-day cycle, with a sunscreen shield on top',
+ ob:['Give a product one full skin cycle before you judge it.','Skin renews roughly every four weeks. This coach helps you judge how a product feels and tells you when to swap.'],
+ ci:14,photo:{guide:'Bare face in daylight, no filter. Same spot, same distance.',opt:1},
+ steps:[{id:'am',n:'Face wash (morning)',s:'Gentle, lukewarm water'},{id:'spf',n:'Sunscreen',s:'Last step, 15 minutes before going out'},{id:'pm',n:'Face wash (evening)',s:'Removes sunscreen and sweat'}],
+ q:[{id:'oil',l:'Oil balance',lo:'Shiny or tight',hi:'Balanced'},{id:'cmf',l:'Sunscreen comfort',lo:'Heavy or chalky',hi:'Light'},{id:'irr',l:'Skin calm',lo:'Irritated',hi:'Calm'}],swapQ:'cmf',
+ ess:{e:[['Gentle face wash','Twice daily. Should not feel tight.'],['Sunscreen','Every morning. Comfort decides if you actually use it.']],o:[['Serums or masks','Add only after 4 weeks of the basics, one at a time.']]},
+ cheer:'Logged. Skin cells rise a step closer to the surface.',
+ why:'Skin needs a full four-week cycle to judge a product, so the coach tracks how it feels and flags when a swap is smarter than waiting.',
+ ph:[
+ {f:1,t:2,n:'Patch and adjust',a:'Weeks 1–2',l:'Skin adjusts. Mild dryness can happen. Burning or persistent redness is not normal.',tip:'Use the basics only. Do not add anything new this fortnight.',dt:'Follow your doctor’s guidance and report any burning.',wt:{fit:'Check after washing: tight means too harsh, shiny by midday means too rich.',proof:'Take one bare-face photo in daylight so there is something to compare.'}},
+ {f:3,t:4,n:'One skin cycle',a:'Weeks 3–4',l:'Skin renews about every four weeks. Give a product one full cycle before judging it, except sunscreen feel, which you can judge right away.',tip:'Rate sunscreen comfort now. If it feels heavy or chalky, you do not need to wait.',wt:{fit:'Texture is the fastest fit test. Heavy or chalky on day one will not improve by week four.'}},
+ {f:5,t:12,n:'Settling',a:'Weeks 5–12',l:'Oil balance and texture often settle. The real test now is whether you reach for the sunscreen willingly.',tip:'If you skip sunscreen because of how it feels, swap it. Do not tough it out.',wt:{fit:'Humid weather changes what feels right. Rate comfort again if the season changes.'}},
+ {f:13,t:999,n:'Routine locked',a:'Week 13 onwards',l:'Keep what suits, swap what does not, and add one new thing at a time.',tip:'Review every three months or when the weather changes.'}],
+ c:[
+ {k:'cast',l:'White cast on my skin',f:function(){return['wait','Texture issue, not you','Use a thinner layer and let it set for a minute. If it still looks chalky, a different texture will likely suit you better.','swap']}},
+ {k:'heavy',l:'Feels heavy or sticky in humid weather',f:function(){return['wait','A lighter texture may help','Heaviness in humidity is a common reason people skip sunscreen. Ask about a lighter variant.','swap']}},
+ {k:'burn',l:'Burning, stinging or redness',f:function(){return['doc','Please stop and talk to a doctor','Persistent burning, stinging or redness should be reviewed. Pause the product that triggered it.','doc']}},
+ {k:'break',l:'New breakouts',f:function(w){return w<=4?['ok','Can happen while skin adjusts','A few small bumps in the first weeks can settle. Do not add new products. If it worsens, ask.']:['wait','Worth checking in','Breakouts beyond the first month may point to a product that does not suit you.','doc']}},
+ {k:'fit',l:'Not sure this suits my skin type',f:function(){return['ok','A quick self-test','Tight right after washing means too harsh. Shiny by midday means too rich. Judge over 2 to 4 weeks, and use Progress to track how it feels.']}}]}
+};
+var DOCQ=[{k:'dose',l:'I have a question about my prescription',f:function(){return['doc','Ask the prescribing doctor','Do not change or stop the dose on your own. Send the question to your doctor with your summary.','doc']}}];
+var WL={proof:'I can’t tell if it’s working',side:'Side effects or early changes',forget:'I forget days',run:'Running out of product',fit:'Not sure what suits me or what I need'};
+var HL={self:['I chose it myself','Quiz, ad or a friend'],doctor:['A doctor prescribed it','Online or in clinic'],deal:['Bought on a marketplace','Sale or third-party seller']};
+
+/* ============ personalisation helpers ============ */
+var PROF={
+hair:[{id:'area',q:'Where are you most worried?',o:[['hairline','Hairline'],['crown','Crown'],['overall','All over']]}],
+beard:[{id:'goal',q:'What is your goal?',o:[['patch','Fill patches'],['thick','Thicker beard'],['tidy','Keep it tidy']]}],
+supp:[{id:'goal',q:'What do you want from it?',o:[['energy','More energy'],['sleep','Better sleep'],['general','General health']]},{id:'time',q:'When will you take it?',o:[['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner']]}],
+skin:[{id:'type',q:'Your skin type',o:[['oily','Oily'],['dry','Dry'],['combo','Combination'],['sens','Sensitive']]},{id:'climate',q:'Where you live',o:[['humid','Humid and hot'],['dry','Dry or mild']]}]};
+var FEAT={
+hair:['Week-by-week “what is normal”, including the shedding phase','Monthly photo proof, same angle every time','A clear answer when you worry: normal, watch, or call a doctor'],
+beard:['An essentials-only routine, so you never over-buy','Same-patch photo checks every 3 weeks','Honest timelines: patchy first, fuller later'],
+supp:['A supply gauge that warns you before you run out','One-tap delivery shifts and skips','Energy and sleep check-ins, so you see if it is worth it'],
+skin:['A 28-day skin cycle view, so you judge fairly','Comfort check-ins that flag a bad-fit sunscreen','A one-tap swap request when texture is the problem']};
+var ACC={hair:'#F5B83D',beard:'#E5833A',supp:'#3FBF8E',skin:'#5AA9E6'};
+var TILE={hair:['Hair-fall or growth regimen','Know what is normal each week, and keep photo proof.'],beard:['Beard-care routine','Patchy first, fuller later. Keep it simple and compare the same patch.'],supp:['Daily supplement','Never run out. Track how you feel, not just what you take.'],skin:['Face wash and sunscreen','Judge fit in one skin cycle, and swap what does not suit you.']};
+function profLine(){var p=S.prof||{},r=S.reg;
+ if(r=='hair'&&p.area)return 'You are watching your '+({hairline:'hairline',crown:'crown',overall:'hair overall'})[p.area]+', so that is the spot to photograph every time.';
+ if(r=='beard'&&p.goal)return ({patch:'Your goal is filling patches, so compare the same patch each time.',thick:'You want density, so judge at three months, not three weeks.',tidy:'You are keeping it tidy, so the essentials are enough.'})[p.goal];
+ if(r=='supp'&&p.goal)return 'You want '+({energy:'more energy',sleep:'better sleep',general:'general health'})[p.goal]+', so your check-ins focus on how you feel.';
+ if(r=='skin'&&(p.type||p.climate)){var a=[];if(p.type)a.push(({oily:'Oily skin does best with gel or fluid textures.',dry:'Dry skin usually prefers a richer, hydrating feel.',combo:'Combination skin: judge each zone and prefer light textures.',sens:'Sensitive skin: add one new product at a time.'})[p.type]);if(p.climate=='humid')a.push('In humid weather, lighter textures are less likely to be skipped.');return a.join(' ')}
+ return ''}
+function pguide(){var g=RG().photo.guide,p=S.prof||{};if(S.reg=='hair'&&p.area&&p.area!='overall')g+=' Focus on your '+p.area+'.';if(S.reg=='beard'&&p.goal=='patch')g+=' Include your patchiest spot every time.';return g}
+
+function RG(){return R[S.reg]}
+function steps(){return RG().steps.map(function(s){var x=(S.how=='doctor'&&s.dn)?Object.assign({},s,{n:s.dn,s:s.ds}):s;if(S.reg=='supp'&&S.how!='doctor'&&S.prof&&S.prof.time&&x.id=='dose')x=Object.assign({},x,{s:'With '+S.prof.time});return x})}
+function due(s,d){return !s.d||s.d.indexOf(wkday(d))>-1}
+function core(d){return steps().filter(function(s){return !s.o&&due(s,d)})}
+function score(d){var c=core(d);if(!c.length)return 0;var ch=S.checks[d]||{},n=0;c.forEach(function(s){if(ch[s.id])n++});return n/c.length}
+function wk(){return Math.floor(diff(S.start,T)/7)+1}
+function ph(w){var p=RG().ph;for(var i=0;i<p.length;i++)if(w>=p[i].f&&w<=p[i].t)return i;return 0}
+function loyal(){return diff(S.start,T)>=270}
+function adhDays(){var n=diff(S.start,T),s=0;for(var i=0;i<=n;i++)s+=score(addD(S.start,i));return s}
+function streak(){var d=score(T)>0?T:addD(T,-1),n=0;while(diff(S.start,d)>=0&&score(d)>0){n++;d=addD(d,-1)}return n}
+function adh(){var n=Math.min(28,diff(S.start,T)+1),c=0;for(var i=0;i<n;i++)c+=score(addD(T,-i));return{n:n,p:Math.round(100*c/n)}}
+function missed(){var m=0;for(var i=1;i<8;i++){var d=addD(T,-i);if(diff(S.start,d)>=0&&score(d)==0)m++}return m}
+function left(){return diff(T,S.runOut)}
+function shipDate(){return addD(addD(S.runOut,-4),S.shift||0)}
+function gapDays(){return Math.max(0,diff(S.runOut,shipDate()))}
+function tipFor(p){var w=S.worries||[];for(var i=0;i<w.length;i++)if(p.wt&&p.wt[w[i]])return p.wt[w[i]];if(S.how=='doctor'&&p.dt)return p.dt;return p.tip}
+function lastLog(){return S.logs.length?S.logs[S.logs.length-1]:null}
+function overall(l){var v=Object.keys(l.r).map(function(k){return l.r[k]});return v.reduce(function(a,b){return a+b},0)/v.length}
+function concerns(){var c=RG().c.slice();if(S.how=='doctor'){c.push(DOCQ[0])}return c}
+function toast(m){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(function(){t.style.display='none'},3400)}
+
+/* ============ the "next best step" engine: what this person needs right now ============ */
+function nextStep(){var w=wk(),l=left(),R0=RG(),d=diff(S.start,T),p=R0.ph[ph(w)],ll=lastLog();
+ if(l<=0)return{c:'doc',t:'Your pack has run out',b:'Every day without it is a gap in your routine. Set a refill date now.',a:'Open refill controls',f:"setTab('plan')"};
+ if(gapDays()>0)return{c:'doc',t:'Your delivery may land after you run out',b:'Delivery is set for '+fmt(shipDate())+' but your supply ends '+fmt(S.runOut)+'. That is a '+gapDays()+'-day gap. Move it earlier in one tap.',a:'Fix the date',f:"setTab('plan')"};
+ if(S.how=='deal'&&!(S.ver&&S.ver.done)&&d<=21)return{c:'wait',t:'Check your pack is genuine',b:'You bought through a marketplace, so check the seal, batch and seller before you start.',a:'Open pack check',f:"setTab('plan')"};
+ if(S.how=='doctor'&&((d>=27&&d<=40)||(d>=87&&d<=100)))return{c:'wait',t:d<60?'Your 1-month follow-up is due':'Your 3-month follow-up is due',b:'Send your summary to your doctor so you do not have to repeat yourself.',a:'Prepare my summary',f:"setTab('ask')"};
+ if(R0.swapQ&&ll&&ll.r[R0.swapQ]<=2&&!S.swaps.length)return{c:'wait',t:'Your sunscreen may not suit you',b:'You rated comfort '+ll.r[R0.swapQ]+' of 5. Texture will not fix itself. Ask for a lighter alternative.',a:'Ask about a swap',f:"ask('cast');setTab('ask')"};
+ if(l<=7)return{c:'wait',t:'About '+l+' days of product left',b:'Refill soon. Delivery is planned for '+fmt(shipDate())+'.',a:'Refill controls',f:"setTab('plan')"};
+ if(R0.photo&&!R0.photo.opt&&!S.photos.length&&d<=14)return{c:'ok',t:'Take your baseline photo',b:pguide()+' It is the only way later change can be proved.',a:'Add photo',f:"setTab('progress')"};
+ if(!ll&&d>=0)return{c:'ok',t:'Do your first check-in',b:'Three quick ratings give you a baseline to compare against.',a:'Open check-in',f:"setTab('progress')"};
+ if(ll&&diff(ll.d,T)>=R0.ci)return{c:'ok',t:'Check-in time',b:'It has been '+diff(ll.d,T)+' days. '+(R0.photo?'A photo and ':'')+'three quick ratings keep your proof up to date.',a:'Open check-in',f:"setTab('progress')"};
+ if(missed()>=3)return{c:'wait',t:'A few missed days?',b:'One miss does not reset anything. Restart today with the first step only.'};
+ if(loyal()&&!S.reviewed)return{c:'ok',t:'Time to review your plan',b:'You are '+Math.floor(d/30)+' months in. Look at where you started and decide what to adjust.',a:'Open review',f:"setTab('plan')"};
+ return{c:'ok',t:'This stage: '+p.n,b:tipFor(p)+(profLine()?' '+profLine():'')}}
+
+/* ============ visuals: one scene per product ============ */
+var BD=(function(){var a=[],s=7;function r(){s=(s*9301+49297)%233280;return s/233280}
+ while(a.length<120){var x=62+r()*236,y=92+r()*175,dx=(x-180)/118,dy=(y-96)/178;if(dx*dx+dy*dy<1){var ch=(Math.abs(dx)>.5&&y<205)?1:0;a.push({x:x,y:y,t:r()*.7+ch*.3})}}return a})();
+function sHair(y){return '<rect width="360" height="110" style="fill:var(--sky)"/><rect y="110" width="360" height="190" style="fill:var(--soil)"/><path d="M0 160Q90 150 180 164T360 156M0 210Q100 224 200 208T360 218M0 258Q80 250 170 262T360 254" fill="none" style="stroke:var(--soil2)" stroke-width="2" opacity=".6"/><line x1="0" y1="110" x2="360" y2="110" style="stroke:var(--ink)" stroke-width="2" stroke-dasharray="6 5" opacity=".6"/><text x="14" y="102" font-size="12" font-weight="600" style="fill:var(--mute)">Visible change usually starts here (week 12+)</text><text x="14" y="294" font-size="12" fill="#9AA5C8">Underground: work you cannot see yet</text><g stroke="#9AA5C8" stroke-width="2" opacity=".7"><path d="M326 250h20M326 203h20M326 157h20M326 110h20"/></g><g font-size="11" fill="#9AA5C8" text-anchor="end"><text x="320" y="254">start</text><text x="320" y="207">4 wks</text><text x="320" y="161">8 wks</text><text x="320" y="130">12 wks</text></g><circle cx="180" cy="'+y+'" r="26" fill="#F5B83D" opacity=".18"/><circle cx="180" cy="270" r="11" fill="#F5B83D" opacity=".35"/><path d="M180 268Q160 '+((268+y)/2)+' 180 '+y+'" fill="none" stroke="#F5B83D" stroke-width="5" stroke-linecap="round"/><circle cx="180" cy="'+y+'" r="7" fill="#fff" stroke="#F5B83D" stroke-width="4"/><text x="198" y="'+(y+5)+'" font-size="12" font-weight="700" fill="#fff" stroke="#1B1F3B" stroke-width="3" paint-order="stroke">you are here</text>'}
+function sBeard(p){var c=.1+.85*p,h='<rect width="360" height="300" style="fill:var(--sky)"/><text x="14" y="26" font-size="12" font-weight="600" style="fill:var(--mute)">Illustration only. Your pattern will differ.</text><text x="14" y="46" font-size="12" style="fill:var(--mute)">Gaps fill in gradually. Cheeks usually fill last.</text><path d="M56 78Q56 260 180 292Q304 260 304 78Q304 62 292 62L68 62Q56 62 56 78Z" style="fill:var(--soil);stroke:var(--soil2)" stroke-width="3"/>';
+ BD.forEach(function(d){var on=d.t<c;h+='<path d="M'+d.x.toFixed(1)+' '+d.y.toFixed(1)+'l2 10" stroke="'+(on?'#E5833A':'#9AA5C8')+'" stroke-width="'+(on?2.6:1.6)+'" stroke-linecap="round" opacity="'+(on?.95:.28)+'"/>'});
+ return h+'<text x="180" y="190" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" stroke="#1B1F3B" stroke-width="3" paint-order="stroke">'+Math.round(c*100)+'% of follicles active (illustrative)</text>'}
+function sSupp(f){var n=S?Math.max(0,left()):21,h='<rect width="360" height="300" style="fill:var(--sky)"/><defs><clipPath id="bc"><rect x="115" y="70" width="130" height="170" rx="20"/></clipPath></defs><rect x="148" y="42" width="64" height="30" rx="7" style="fill:var(--ink)"/><rect x="115" y="70" width="130" height="170" rx="20" style="fill:var(--card);stroke:var(--ink)" stroke-width="3"/><rect x="115" y="'+(240-170*f)+'" width="130" height="'+(170*f)+'" clip-path="url(#bc)" fill="#3FBF8E" opacity=".85"/><text x="180" y="'+(n>0?160:170)+'" font-size="30" font-weight="800" text-anchor="middle" style="fill:var(--ink)" stroke="var(--card)" stroke-width="5" paint-order="stroke" font-family="Bricolage Grotesque,sans-serif">'+n+'</text><text x="180" y="'+(n>0?182:192)+'" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">'+(n>0?'days left':'run out')+'</text><text x="14" y="30" font-size="12" font-weight="600" style="fill:var(--mute)">Supply left, today</text><text x="14" y="262" font-size="12" font-weight="600" style="fill:var(--mute)">Last 14 days</text>';
+ for(var i=13;i>=0;i--){var d=addD(T,-i),s=S?score(d):0,x=26+(13-i)*23.5;h+='<circle cx="'+x+'" cy="282" r="8" fill="'+(s>=1?'#3FBF8E':s>0?'#9AE0C4':'none')+'" style="stroke:var(--ink)" stroke-width="1.5" opacity="'+(s>0?1:.4)+'"/>'}
+ return h}
+function sSkin(v){var spf=S&&S.checks[T]&&S.checks[T].spf,h='<rect width="360" height="300" style="fill:var(--sky)"/><circle cx="318" cy="38" r="20" fill="#F5B83D"/><g stroke="#F5B83D" stroke-width="3" stroke-linecap="round"><path d="M318 6v8M318 62v8M286 38h8M342 38h8M296 16l6 6M334 54l6 6M340 16l-6 6M302 54l-6 6"/></g><rect y="146" width="360" height="64" style="fill:var(--soil2)"/><rect y="210" width="360" height="90" style="fill:var(--soil)"/><line x1="0" y1="146" x2="360" y2="146" stroke="#9AA5C8" stroke-width="2"/>';
+ h+='<path d="M46 142Q180 30 314 142" fill="none" stroke="#5AA9E6" stroke-width="'+(spf?8:5)+'" stroke-linecap="round" stroke-dasharray="'+(spf?'0':'3 11')+'" opacity="'+(spf?1:.55)+'"/><text x="180" y="86" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">'+(spf?'Sunscreen shield: ON today':'Sunscreen shield: not on yet')+'</text>';
+ for(var i=0;i<8;i++){var q=(v+i/8)%1,y=290-q*136,x=34+i*42+(i%2?8:-4),rx=8+q*7,ry=8-q*4;h+='<ellipse cx="'+x+'" cy="'+y.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" fill="#5AA9E6" opacity="'+(.35+.65*q).toFixed(2)+'"/>'}
+ return h+'<text x="14" y="294" font-size="12" fill="#9AA5C8">New cells rise to the surface in about 28 days</text><text x="14" y="136" font-size="11" fill="#9AA5C8">surface</text>'}
+function stageSVG(reg,v){var f={hair:sHair,beard:sBeard,supp:sSupp,skin:sSkin}[reg];return '<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+R[reg].alt+'">'+f(v)+'</svg>'}
+var INIT={hair:262,beard:0,supp:1,skin:0};
+function target(reg){if(!S)return{hair:150,beard:.18,supp:.7,skin:.3}[reg];var a=adhDays();
+ if(reg=='hair')return a<=84?250-(a/84)*140:Math.max(30,110-((a-84)/96)*80);
+ if(reg=='beard')return Math.min(1,a/90);
+ if(reg=='supp')return cl(left()/Math.max(7,S.pack||30),0,1);
+ return (a%28)/28}
+function grow(reg){var to=target(reg),from=LV[reg]!=null?LV[reg]:INIT[reg],box=document.getElementById('stagebox'),t0=null,g=++gen;if(!box)return;
+ if(!S||from==to||matchMedia('(prefers-reduced-motion: reduce)').matches){LV[reg]=to;box.innerHTML=stageSVG(reg,to);return}
+ function f(ts){if(g!=gen)return;if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1100);k=1-Math.pow(1-k,3);var v=from+(to-from)*k;LV[reg]=v;box.innerHTML=stageSVG(reg,v);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function chipTxt(){var R0=RG(),a=adhDays();
+ if(S.reg=='hair'){var r=Math.max(0,Math.round(84-a));return r?'About '+r+' more steady days to the surface line':'You are past the surface line. Keep going.'}
+ if(S.reg=='beard'){var r2=Math.max(0,Math.round(90-a));return r2?'About '+r2+' steady days to your 3-month photo check':'Your 3-month photo check is here'}
+ if(S.reg=='supp'){var l=left();return l>0?l+' days of supply left. Next delivery '+fmt(shipDate()):'Out of supply. Refill now.'}
+ return 'Day '+(Math.floor(a%28)+1)+' of your 28-day skin cycle'}
+function side(){var w=wk(),p=RG().ph[ph(w)],L=loyal();
+ return '<aside class="stagep"><p class="k">'+(L?'Month '+Math.floor(diff(S.start,T)/30):'Week '+w)+' · '+RG().name+'</p><h2 class="sh">'+(L?'Steady state':p.n)+'</h2><p class="lede">'+(L?'You are past the early stages. The coach now helps you review and refine.':p.l)+'</p><div id="stagebox">'+stageSVG(S.reg,LV[S.reg]!=null?LV[S.reg]:INIT[S.reg])+'</div><p class="chip">'+chipTxt()+'</p></aside>'}
+
+/* ============ TODAY ============ */
+function greet(){var h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
+function ribbon(){var R0=RG(),c=loyal()?R0.ph.length:ph(wk());return '<section class="sec rib"><h2>Where you are in the journey</h2><p class="sub" style="margin:0">Every stage has a different “normal”. Yours is highlighted.</p><ol>'+R0.ph.map(function(p,i){return '<li class="'+(i<c?'past':i==c?'now':'')+'"><span></span><b>'+p.n+'</b><small>'+p.a+'</small>'+(i==c?'<em>you are here</em>':'')+'</li>'}).join('')+'</ol></section>'}
+function setMood(v){S.mood={d:T,v:v};save();render()}
+function moodSec(){var m=S.mood&&S.mood.d==T?S.mood.v:null,R0=RG(),p=R0.ph[ph(wk())],n=Math.round(adhDays()),
+ h='<section class="sec"><h2>How are you feeling about it today?</h2><p class="sub" style="margin:0">Honest answers get honest help. Nothing is judged.</p><div class="chips">'+[['sure','Confident'],['unsure','Not sure it’s working'],['quit','Thinking of stopping']].map(function(x){return '<button class="'+(m==x[0]?'on':'')+'" onclick="setMood(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
+ if(m=='sure')h+='<div class="note ok"><b>Good. Protect the chain.</b>'+n+' steady days so far. Keep the next check-in date in mind.</div>';
+ if(m=='unsure')h+='<div class="note wait"><b>That is normal at “'+p.n+'”.</b>'+p.l+' <br><br>'+tipFor(p)+'</div><div class="row"><button class="btn sm" onclick="setTab(\'journey\')">See what is normal</button><button class="btn sm line" onclick="setTab(\'progress\')">Check my proof</button></div>';
+ if(m=='quit')h+='<div class="note doc"><b>Before you stop, look at what you have built.</b>You have '+n+' steady days behind you and you are in “'+p.n+'”: '+p.l+'</div><p class="sub" style="margin:0">Stopping on your own is the one choice you cannot undo by trying again tomorrow. A smaller routine you keep beats a bigger one you drop.</p><div class="row"><button class="btn sm" onclick="toast(\'In the live product this opens a chat with a Man Matters doctor, with your summary attached.\')">Talk to a doctor first</button><button class="btn sm line" onclick="setTab(\'plan\')">Show me the essentials only</button></div>';
+ return h+'</section>'}
+function vToday(){var R0=RG(),a=adh(),led='',i,ns=nextStep(),sc=score(T),sd=steps().filter(function(s){return due(s,T)});
+ for(i=13;i>=0;i--){var d=addD(T,-i),s=score(d);led+='<i class="'+(s>=1?'y ':s>0?'h ':'')+(diff(S.start,d)<0?'n ':'')+(i==0?'t':'')+'" title="'+d+'"></i>'}
+ var st=sd.map(function(s,ix){var on=S.checks[T]&&S.checks[T][s.id];return '<button class="step'+(on?' on':'')+'" onclick="tick(\''+s.id+'\')" aria-pressed="'+(!!on)+'"><span class="bx">'+(on?'✓':'')+'</span><span><b>'+s.n+(s.o?'<span class="tag">Nice-to-have</span>':'')+'</b><small>'+s.s+'</small></span><span class="kb" aria-hidden="true">'+(ix+1)+'</span></button>'}).join('');
+ var off=steps().filter(function(s){return !due(s,T)}).map(function(s){return s.n}).join(', ');
+ var rt='<section class="sec"><h2>'+greet()+'. Today’s routine</h2><p class="sub" style="margin:0 0 4px">'+(sc>=1?R0.cheer:'Tap each step as you do it'+(sd.length>1?', or press 1 to '+sd.length+'.':'.'))+'</p>'+st+(off?'<p class="sub">Not due today: '+off+'.</p>':'')+
+ '<div class="tiles"><div class="tile"><b>'+streak()+'</b><span>day streak</span></div><div class="tile"><b>'+a.p+'%</b><span>last '+a.n+' days</span></div><div class="tile"><b>'+Math.round(adhDays())+'</b><span>steady days</span></div></div><div class="led">'+led+'</div><p class="sub">Last two weeks. Half-filled means part of the routine.</p></section>';
+ var sup='<section class="sec"><h2>Supply</h2><p style="margin:0">'+(left()>0?'About '+left()+' days left. Delivery planned for '+fmt(shipDate())+'.':'Your pack has run out.')+'</p>'+supplyBar()+'<button class="btn line sm" onclick="setTab(\'plan\')">Refill, skip or reschedule</button></section>';
+ return '<section class="sec next '+ns.c+'"><div><div class="eb">Your next step</div><h2>'+ns.t+'</h2><p>'+ns.b+'</p></div>'+(ns.a?'<button class="btn" onclick="'+ns.f+'">'+ns.a+'</button>':'')+'</section>'+ribbon()+'<div class="cols"><div>'+rt+'</div><div>'+moodSec()+sup+'</div></div>'}
+document.addEventListener('keydown',function(e){if(!S||tab!='today'||e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target.tagName;if(t=='INPUT'||t=='TEXTAREA'||t=='SELECT')return;var n=+e.key;if(n>=1&&n<=9){var st=steps().filter(function(s){return due(s,T)});if(st[n-1])tick(st[n-1].id)}});
+function tick(id){var c=S.checks[T]=S.checks[T]||{};if(c[id])delete c[id];else{c[id]=1;toast(score(T)>=1?'All done for today. '+RG().cheer:'Logged.')}if(!Object.keys(c).length)delete S.checks[T];save();render()}
+function supplyBar(){var l=Math.max(0,left()),sd=diff(T,shipDate()),m=Math.max(l,sd,7)+2;function pc(v){return cl(v/m*100,0,100).toFixed(1)}
+ return '<div class="track" aria-hidden="true"><i class="fill" style="width:'+pc(l)+'%"></i>'+(gapDays()>0?'<i class="gapf" style="left:'+pc(l)+'%;width:'+(pc(sd)-pc(l))+'%"></i>':'')+'<span class="mk" style="left:'+pc(sd)+'%"><em>Delivery</em></span><span class="mk r" style="left:'+pc(l)+'%"><em>Runs out</em></span></div>'+(gapDays()>0?'<div class="note doc"><b>Gap of '+gapDays()+' day'+(gapDays()>1?'s':'')+'</b>Delivery lands after your supply ends.</div>':'')}
+
+/* ============ JOURNEY ============ */
+function vJourney(){var R0=RG(),c=loyal()?R0.ph.length:ph(wk()),h='<section class="hero"><p class="k">Your timeline · '+R0.name+'</p><h1>What is normal, and when</h1><p class="lede">'+R0.why+'</p></section><div class="mas"><section class="sec"><h2>Why this plan is yours</h2><ul class="why">';
+ h+='<li>'+R0.why+'</li>'+(profLine()?'<li>'+profLine()+'</li>':'')+'<li>'+({doctor:'You started with a doctor, so you get follow-ups at 1 and 3 months, a place for your plan, and a faster route to your doctor.',deal:'You bought through a marketplace, so we added a pack check and a usage guide up front.',self:'You chose it yourself, so we explain what is normal and when to get advice.'})[S.how]+'</li>';
+ (S.worries||[]).forEach(function(k){h+='<li>'+({proof:'You want proof it works: baseline first, then compare like for like.',side:'You worry about side effects: every concern gets a clear normal, watch or doctor answer.',forget:'You forget days: reminders adapt after missed days and never guilt you.',run:'You worry about running out: you see the gap before it happens.',fit:'You want to know what suits you: essentials are split from nice-to-haves.'})[k]+'</li>'});
+ if(S.travel)h+='<li>You travel: reminders follow your time zone and a 7-day travel pack is suggested.</li>';
+ if(loyal())h+='<li>You are 9+ months in, so the coach shifts from reassurance to reviews: where you started, what changed, what to adjust.</li>';
+ h+='</ul></section><section class="sec">';
+ R0.ph.forEach(function(p,i){h+='<div class="tl '+(i<c?'past':i==c?'now':'future')+'"><span class="dot"></span><div><h3>'+p.n+'</h3><div class="sub">'+p.a+(i==c?' · you are here':'')+'</div><p style="margin:6px 0 0">'+p.l+'</p></div></div>'});
+ h+='</section>';
+ if(S.how=='doctor'){var fu=[[30,'1-month follow-up'],[90,'3-month follow-up']];h+='<section class="sec"><h2>Your doctor follow-ups</h2>'+fu.map(function(f){var dt=addD(S.start,f[0]),dd=diff(T,dt);return '<div class="delta"><span>'+f[1]+'</span><b>'+fmt(dt)+' · '+(dd<0?'done':dd==0?'today':'in '+dd+' days')+'</b></div>'}).join('')+'</section>'}
+ return h+'</div><footer>Timelines are general and illustrative. Results vary, and your doctor’s advice comes first.</footer>'}
+
+/* ============ PROGRESS ============ */
+function vProgress(){var R0=RG(),h='<section class="hero"><p class="k">Proof</p><h1>'+(R0.photo?'Photos beat the mirror':'Numbers beat a hunch')+'</h1><p class="lede">'+(R0.photo?'You see yourself every day, so slow change is invisible. Compare like for like, weeks apart.':'There is nothing to see with a supplement, so we track how you feel and compare scores over time.')+'</p></section>';
+ h+='<div class="cols'+(R0.photo?'':' one')+'"><div>';if(R0.photo){var ph=S.photos,b=ph[0],l=ph[ph.length-1];
+  h+='<section class="sec"><h2>Photo compare</h2><p class="sub">Stays on this device. Never uploaded.</p><p><b>How to take it:</b> '+pguide()+'</p><label for="pf">'+(ph.length?'Add today’s photo':'Add your baseline photo')+'</label><input id="pf" type="file" accept="image/*" onchange="addPhoto(this)">';
+  if(ph.length>=2)h+='<div class="cmp"><img src="'+l.u+'" alt="Latest"><img id="top" src="'+b.u+'" alt="Baseline" style="clip-path:inset(0 50% 0 0)"><span style="left:8px">'+fmt(b.d)+'</span><span style="right:8px">'+fmt(l.d)+'</span></div><input type="range" min="0" max="100" value="50" aria-label="Slide to compare first and latest photo" oninput="document.getElementById(\'top\').style.clipPath=\'inset(0 \'+(100-this.value)+\'% 0 0)\'">';
+  else h+='<div class="note ok">'+(ph.length?'Add one more photo to compare.':'Add a baseline now. Even if nothing has changed, it is what later photos are measured against.')+'</div>';
+  if(ph.length)h+='<div class="thumbs">'+ph.map(function(p){return '<figure><img src="'+p.u+'" alt="Photo '+p.d+'"><figcaption>'+fmt(p.d)+'</figcaption></figure>'}).join('')+'</div>';
+  h+='</section>'}
+ h+='</div><div>';var ll=lastLog(),dueIn=ll?R0.ci-diff(ll.d,T):0;
+ h+='<section class="sec"><h2>Check-in</h2><p class="sub">'+(ll?(dueIn>0?'Next one is due in '+dueIn+' days, but you can log any time.':'Due now.'):'Your first one is your baseline.')+' Higher is better for every question.</p>';
+ R0.q.forEach(function(q){h+='<div class="qn">'+q.l+'</div><div class="rate" data-q="'+q.id+'"><small>'+q.lo+'</small>'+[1,2,3,4,5].map(function(n){return '<button class="'+(CI[q.id]==n?'on':'')+'" onclick="setQ(\''+q.id+'\','+n+')" aria-label="'+q.l+' '+n+' of 5">'+n+'</button>'}).join('')+'<small>'+q.hi+'</small></div>'});
+ h+='<p style="margin:14px 0 0"><button class="big" onclick="saveCI()">Save check-in</button></p>'+chart()+'</section></div></div>';
+ return h}
+function setQ(id,n){CI[id]=n;document.querySelectorAll('[data-q="'+id+'"] button').forEach(function(b,i){b.className=(i+1==n)?'on':''})}
+function saveCI(){var R0=RG(),m=R0.q.some(function(q){return !CI[q.id]});if(m){toast('Rate all '+R0.q.length+' questions first.');return}var r=Object.assign({},CI);S.logs=S.logs.filter(function(x){return x.d!=T});S.logs.push({d:T,r:r});CI={};save();render();toast('Check-in saved.')}
+function chart(){var L=S.logs,R0=RG();if(L.length<2)return '<p class="sub" style="margin-top:12px">Log two check-ins to see your trend.</p>';
+ var pts=L.map(function(l,i){return[(14+i*272/(L.length-1)),(72-(overall(l)-1)*15)]});
+ var h='<svg viewBox="0 0 300 90" width="100%" role="img" aria-label="Average rating across check-ins" style="margin-top:12px"><polyline fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'"/>'+pts.map(function(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" style="fill:var(--card);stroke:var(--gold)" stroke-width="2.5"/>'}).join('')+'</svg><p class="sub">Average of your ratings across check-ins.</p>';
+ var f=L[0],l=L[L.length-1];
+ R0.q.forEach(function(q){var a=f.r[q.id],b=l.r[q.id];h+='<div class="delta"><span>'+q.l+'</span><b>'+a+' → '+b+(b>a?' ▲':b<a?' ▼':'')+'</b></div>'});
+ return h}
+function addPhoto(el){var f=el.files[0];if(!f)return;var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,560/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photos.push({d:T,u:c.toDataURL('image/jpeg',.65)});if(S.photos.length>8)S.photos.splice(1,1);URL.revokeObjectURL(u);save();render();toast('Photo saved on this device.')};im.onerror=function(){toast('That image could not be read.')};im.src=u}
+
+/* ============ ASK ============ */
+function advice(k){var c=concerns().filter(function(x){return x.k==k})[0];return c?c.f(wk(),S.how):null}
+function ask(k){concern=k;if(!S.concerns.some(function(c){return c.d==T&&c.k==k}))S.concerns.push({d:T,k:k});save()}
+function summary(){var a=adh(),R0=RG(),L=S.logs.map(function(l){return fmt(l.d)+': '+R0.q.map(function(q){return q.l+' '+l.r[q.id]}).join(', ')}).join('; ')||'none yet';
+ var cs=S.concerns.map(function(c){var x=concerns().filter(function(y){return y.k==c.k})[0];return fmt(c.d)+': '+(x?x.l:c.k)}).join('; ')||'none';
+ return 'RegimenCoach check-in summary\nRegimen: '+R0.name+' ('+({doctor:'doctor-prescribed',deal:'bought through a marketplace',self:'self-chosen'})[S.how]+')\nWeek '+wk()+' (started '+S.start+')\nRoutine done '+a.p+'% of the last '+a.n+' days, current streak '+streak()+' days\nSupply: about '+Math.max(0,left())+' days left\nCheck-in ratings (1 worst, 5 best): '+L+'\nConcerns I noted: '+cs+'\n'+(R0.photo?'Photos: '+S.photos.length+' on my device, I can show them on the call.\n':'')+(S.planText?'My plan: '+S.planText+'\n':'')+'My questions: '}
+function vAsk(){var w=wk(),R0=RG(),h='<section class="hero"><p class="k">Not sure?</p><h1>Is this normal?</h1><p class="lede">Pick what you are noticing. You will hear whether it is usually expected at week '+w+' of your '+R0.short+' routine, or worth a doctor’s time.</p></section><div class="cols"><div><section class="sec"><h2>What are you noticing?</h2><div class="chips">';
+ concerns().forEach(function(c){h+='<button class="'+(concern==c.k?'on':'')+'" onclick="ask(\''+c.k+'\');render()">'+c.l+'</button>'});
+ h+='</div>';
+ if(concern){var r=advice(concern);if(r){h+='<div class="note '+r[0]+'"><b>'+r[1]+'</b>'+r[2]+(r[3]?'<div class="row">'+({doc:'<button class="btn sm" onclick="toast(\'In the live product this opens a chat or booking with a Man Matters doctor, with your summary attached.\')">Message a doctor</button>',swap:'<button class="btn sm" onclick="reqSwap()">Ask for a different variant</button>',plan:'<button class="btn sm" onclick="setTab(\'plan\')">Open My plan</button>'})[r[3]]+'</div>':'')+'</div>'}}
+ h+='<p class="sub" style="margin-top:12px">General guidance only, not a diagnosis.</p></section></div><div><section class="sec"><h2>Skip the repeat explaining</h2><p class="sub">A ready summary of your routine, check-ins and concerns, so a follow-up starts where you left off.</p><textarea id="sum" aria-label="Summary for your doctor">'+esc(summary())+'</textarea><div class="row"><button class="btn" onclick="copySum()">Copy summary</button></div></section></div></div>';return h}
+function reqSwap(){if(S.swaps.indexOf(T)<0)S.swaps.push(T);save();render();toast('Swap requested. In the live product this offers a lighter-texture variant for one-tap exchange.')}
+function copySum(){var t=document.getElementById('sum');t.select();try{navigator.clipboard.writeText(t.value);toast('Summary copied. Paste it into your doctor chat.')}catch(e){document.execCommand('copy');toast('Summary copied.')}}
+
+/* ============ MY PLAN ============ */
+function shift(n){S.shift=(S.shift||0)+n;save();render();toast(n<0?'Delivery moved earlier.':'Delivery moved later.')}
+function skipCycle(){S.shift=(S.shift||0)+(S.pack||30);save();render();toast('Next delivery skipped. Your supply now ends sooner than the next box.')}
+function got(){S.runOut=addD(left()>0?S.runOut:T,S.pack||30);S.shift=0;save();render();toast('Refill logged.')}
+function setLeft(v){S.runOut=addD(T,Math.max(0,+v||0));S.shift=0;save();render()}
+function vPlan(){var R0=RG(),h='<section class="hero"><p class="k">Your setup</p><h1>My plan</h1><p class="lede">Supply, essentials and anything specific to how you started.</p></section>';
+ h+='<div class="mas"><section class="sec"><h2>Refill controls</h2><p style="margin:0">'+(left()>0?'About '+left()+' days of supply. Runs out '+fmt(S.runOut)+'.':'Your pack has run out.')+' Delivery planned '+fmt(shipDate())+'.</p>'+supplyBar()+'<div class="row"><button class="btn sm" onclick="shift(-3)">Deliver 3 days earlier</button><button class="btn sm line" onclick="shift(3)">3 days later</button><button class="btn sm line" onclick="skipCycle()">Skip next box</button><button class="btn sm line" onclick="got()">My refill arrived</button></div><label for="dl">Days of product left in my current pack</label><input id="dl" type="number" min="0" max="365" value="'+Math.max(0,left())+'" onchange="setLeft(this.value)"><label for="pk">A full pack lasts (days)</label><input id="pk" type="number" min="7" max="120" value="'+(S.pack||30)+'" onchange="S.pack=Math.max(7,+this.value||30);save();render()"></section>';
+ h+='<section class="sec"><h2>Your routine, simplified</h2><p class="sub">What you actually need for '+R0.short+', and what can wait.</p><div class="pair"><div class="e"><b>Essential</b>'+R0.ess.e.map(function(x){return '<p><b style="text-transform:none;letter-spacing:0;font-size:14.5px;margin:0">'+x[0]+'</b>'+x[1]+'</p>'}).join('')+'</div><div class="o"><b>Nice-to-have</b>'+R0.ess.o.map(function(x){return '<p><b style="text-transform:none;letter-spacing:0;font-size:14.5px;margin:0">'+x[0]+'</b>'+x[1]+'</p>'}).join('')+'</div></div></section>';
+ h+='<section class="sec"><h2>Reminders</h2><label for="rt">Remind me at</label><input id="rt" type="time" value="'+(S.time||'08:00')+'" onchange="S.time=this.value;save();toast(\'Reminder set for \'+this.value+\'.\')"><label class="ck" style="color:var(--ink);margin-top:14px"><input type="checkbox" '+(S.travel?'checked':'')+' onchange="S.travel=this.checked;save();render()"> I travel often</label><p class="sub" style="margin:0">'+(S.travel?'Reminders follow your time zone. Carry a 7-day travel pack so a trip never leaves a gap.':'After two missed days the reminder moves earlier and gets gentler, never guilt-driven.')+' In the live product these arrive on WhatsApp or push.</p></section>';
+ if(S.how=='doctor'){h+='<section class="sec"><h2>My doctor’s plan</h2><p class="sub">Write down what your doctor said, so you do not have to recall it later.</p><textarea aria-label="Doctor plan" oninput="S.planText=this.value;save()" placeholder="Dose, timing, what to avoid, when to follow up">'+esc(S.planText)+'</textarea><p class="sub" style="margin:10px 0 0">Questions worth asking at your next follow-up:</p><ul class="why"><li>Is my progress on track for this stage?</li><li>Should the dose or routine change?</li><li>What side effects mean I should call you?</li></ul><div class="row"><button class="btn sm" onclick="toast(\'In the live product this opens a message thread with your doctor.\')">Message my doctor</button></div></section>'}
+ if(S.how=='deal'){S.ver=S.ver||{};var vs=[['a','Seal is intact and the box is not tampered with'],['b','Batch number and expiry are printed on the pack'],['c','Seller is the brand’s official store or authorised seller']];h+='<section class="sec"><h2>Check your pack is genuine</h2><p class="sub">You bought through a marketplace. Check before you start.</p>'+vs.map(function(v){return '<label class="ck"><input type="checkbox" '+(S.ver[v[0]]?'checked':'')+' onchange="verify(\''+v[0]+'\',this.checked)"> '+v[1]+'</label>'}).join('')+(S.ver.done?'<div class="note ok"><b>All checks passed</b>Nice. If anything looked off, message support before using it.</div>':'')+'<div class="row"><button class="btn sm line" onclick="toast(\'In the live product, scanning the QR on the pack verifies it and opens the usage guide.\')">Scan pack QR to verify</button></div></section><section class="sec"><h2>How to use it</h2><ol style="margin:0;padding-left:20px">'+steps().filter(function(s){return !s.o}).map(function(s){return '<li><b>'+s.n+'</b>. '+s.s+'</li>'}).join('')+'</ol><p class="sub">The same guide is on the pack QR in the live product.</p></section>'}
+ if(loyal()||wk()>=25){var f=S.logs[0],l=lastLog(),m=Math.floor(diff(S.start,T)/30);h+='<section class="sec"><h2>Plan review</h2><p class="sub">You are about '+m+' months in. Look back before you decide.</p>';
+  if(f&&l&&f!==l)h+='<p style="margin:0 0 4px"><b>Where you started, and now</b></p>'+R0.q.map(function(q){var a=f.r[q.id],b=l.r[q.id];return '<div class="delta"><span>'+q.l+'</span><b>'+a+' → '+b+(b>a?' ▲':b<a?' ▼':'')+'</b></div>'}).join('');
+  h+='<p style="margin:12px 0 4px"><b>Worth asking now</b></p><ul class="why"><li>Is what I use today still right for where I am?</li><li>Is there anything I can simplify or drop?</li><li>Do I need to add anything for the next stage?</li></ul><div class="row"><button class="btn sm" onclick="S.reviewed=1;save();render();toast(\'Review started. Send your summary from the Ask tab.\')">'+(S.reviewed?'Review started ✓':'Start my review')+'</button></div><p class="sub" style="margin-top:10px">Loyalty perk in the live product: your recognised-member offer shows here instead of new-customer deals.</p></section>'}
+ return h+'</div><footer>RegimenCoach is a prototype. Guidance is general, not medical advice.</footer>'}
+function verify(k,v){S.ver[k]=v?1:0;S.ver.done=!!(S.ver.a&&S.ver.b&&S.ver.c);save();render()}
+
+/* ============ ONBOARDING + EXAMPLES ============ */
+function begin(){var d=diff(OB.start,T),pk=30;S={reg:OB.reg,how:OB.how,start:OB.start,checks:{},logs:[],concerns:[],photos:[],worries:OB.worries.slice(),pack:pk,runOut:addD(T,d>0?pk-(d%pk):pk),shift:0,time:'08:00',travel:!!OB.travel,prof:Object.assign({},OB.prof),planText:'',swaps:[],ver:null,reviewed:0};tab='today';concern=null;CI={};LV={};save();render()}
+var PS=[
+{n:'Early hair thinning',s:'Week 6 · worried about shedding',reg:'hair',how:'self',days:38,worries:['proof','side'],left:9,sk:function(i){return i%7==3||i%11==5},logs:[[0,{shed:2,cov:3,sc:4}],[28,{shed:2,cov:3,sc:4}]]},
+{n:'First beard routine',s:'Week 3 · confused by too many products',reg:'beard',how:'self',days:20,worries:['fit','forget'],left:20,sk:function(i){return i%5==3},logs:[[0,{fill:2,itch:3,feel:3}]]},
+{n:'Daily supplement subscriber',s:'Month 8 · delivery landing late',reg:'supp',how:'self',days:240,worries:['run'],left:3,shift:6,sk:function(i){return i%37==5},logs:[[0,{en:2,sl:3,gi:4}],[84,{en:3,sl:3,gi:4}],[168,{en:4,sl:4,gi:4}]]},
+{n:'Face wash and sunscreen',s:'Week 5 · sunscreen feels heavy',reg:'skin',how:'self',days:35,worries:['fit'],left:12,sk:function(i){return i%9==4},logs:[[0,{oil:3,cmf:3,irr:4}],[28,{oil:4,cmf:2,irr:4}]]},
+{n:'Doctor-prescribed hair plan',s:'Week 12 · side effects on my mind',reg:'hair',how:'doctor',days:84,worries:['side','forget'],left:18,sk:function(i){return i%13==6},plan:'Topical once daily at night. Shampoo Mon, Wed, Fri. Follow-up at week 12.',logs:[[0,{shed:2,cov:3,sc:4}],[28,{shed:2,cov:3,sc:3}],[56,{shed:3,cov:3,sc:4}]]},
+{n:'Long-term hair customer',s:'Month 18 · time for a plan review',reg:'hair',how:'self',days:540,worries:[],left:12,sk:function(i){return i%23==5},logs:[[0,{shed:2,cov:2,sc:4}],[150,{shed:3,cov:3,sc:4}],[330,{shed:4,cov:4,sc:5}],[530,{shed:4,cov:4,sc:5}]]},
+{n:'Bought on a marketplace',s:'Day 5 · not sure the pack is genuine',reg:'hair',how:'deal',days:5,worries:['forget'],left:25,sk:function(i){return i%3==2},logs:[]}];
+[{area:'hairline'},{goal:'patch'},{goal:'energy',time:'breakfast'},{type:'oily',climate:'humid'},{area:'crown'},{area:'overall'},{area:'crown'}].forEach(function(p,i){PS[i].prof=p});
+function persona(i){var o=PS[i];S={reg:o.reg,how:o.how,start:addD(T,-o.days),checks:{},logs:[],concerns:[],photos:[],worries:o.worries.slice(),pack:30,runOut:addD(T,o.left),shift:o.shift||0,time:'08:00',travel:false,prof:o.prof||{},planText:o.plan||'',swaps:[],ver:null,reviewed:0};
+ for(var k=0;k<=o.days;k++)if(!o.sk(k)){var d=addD(S.start,k),c={};core(d).forEach(function(s){c[s.id]=1});if(Object.keys(c).length)S.checks[d]=c}
+ o.logs.forEach(function(x){S.logs.push({d:addD(S.start,x[0]),r:x[1]})});tab='today';concern=null;CI={};LV={};save();render()}
+function setReg(k){OB.reg=k;OB.prof={};OB.worries=[];OB.step='setup';render();window.scrollTo(0,0)}
+function setProf(id,v){if(OB.prof[id]==v)delete OB.prof[id];else OB.prof[id]=v;render()}
+function backPick(){OB.step='pick';render();window.scrollTo(0,0)}function setHow(k){OB.how=k;render()}
+function togW(k){var i=OB.worries.indexOf(k);if(i>-1)OB.worries.splice(i,1);else OB.worries.push(k);render()}
+function topbar(r){return '<header class="top"><div class="brand"><i></i>RegimenCoach</div>'+r+'</header>'}
+function vPick(){
+ return '<div class="shell" data-tab="pick">'+topbar('<div class="who">A companion for Man Matters customers</div>')+'<div class="layout pick"><section class="lh"><p class="k">What happens after you buy</p><h1>Nothing shows overnight. Let’s get you to the result.</h1><p class="lede">Pick what you are using. Your timeline, tracking, reminders and answers are built around that product, not a one-size-fits-all app.</p></section><div class="ptiles">'+
+ Object.keys(R).map(function(k){var cap=R[k].short.charAt(0).toUpperCase()+R[k].short.slice(1);return '<button class="ptile" style="border-top:5px solid '+ACC[k]+'" onclick="setReg(\''+k+'\')" aria-label="Start with '+R[k].short+'"><span aria-hidden="true">'+stageSVG(k,target(k))+'</span><b>'+TILE[k][0]+'</b><span class="d">'+TILE[k][1]+'</span><span class="go">Start with '+R[k].short+' →</span></button>'}).join('')+'</div>'+
+ '<section class="sec"><h2>Or see it in action</h2><p class="sub" style="margin:0">Same app, very different coaching. These are made-up situations. No personal data is used.</p><div class="pers">'+PS.map(function(p,i){return '<button onclick="persona('+i+')"><b>'+p.n+'</b><small>'+p.s+'</small></button>'}).join('')+'</div></section>'+
+ '<footer>Prototype concept for Man Matters customers. No names, phone numbers or personal data are collected. Everything stays in this browser.</footer></div></div>'}
+function vSetup(){var R0=R[OB.reg],n=0;
+ var qs=PROF[OB.reg].map(function(q){n++;return '<h2 style="margin-top:'+(n>1?20:0)+'px"><span class="num">'+n+'</span>'+q.q+'</h2><div class="chips">'+q.o.map(function(o){return '<button class="'+(OB.prof[q.id]==o[0]?'on':'')+'" onclick="setProf(\''+q.id+'\',\''+o[0]+'\')">'+o[1]+'</button>'}).join('')+'</div>'}).join('');
+ return '<div class="shell" data-tab="today">'+topbar('<button class="btn line sm" onclick="backPick()">← Change product</button><div class="who">'+R0.name+' coach</div>')+'<div class="layout"><aside class="stagep"><p class="k">Your '+R0.short+' coach</p><h2 class="sh">'+R0.ob[0]+'</h2><p class="lede">'+R0.ob[1]+'</p><div id="stagebox">'+stageSVG(OB.reg,target(OB.reg))+'</div></aside><div class="content"><section class="sec"><h2>What your '+R0.short+' coach will do</h2><ul class="why">'+FEAT[OB.reg].map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul></section>'+
+ '<section class="sec">'+qs+'<h2 style="margin-top:20px"><span class="num">'+(++n)+'</span>How did you start?</h2><div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'+Object.keys(HL).map(function(k){return '<button class="card'+(OB.how==k?' on':'')+'" onclick="setHow(\''+k+'\')"><b>'+HL[k][0]+'</b><small>'+HL[k][1]+'</small></button>'}).join('')+'</div>'+
+ '<h2 style="margin-top:20px"><span class="num">'+(++n)+'</span>What is on your mind?</h2><p class="sub" style="margin:0">Pick any. It decides which tips you see first.</p><div class="chips">'+Object.keys(WL).map(function(k){return '<button class="'+(OB.worries.indexOf(k)>-1?'on':'')+'" onclick="togW(\''+k+'\')">'+WL[k]+'</button>'}).join('')+'</div>'+
+ '<label for="sd">When did you start?</label><input id="sd" type="date" value="'+OB.start+'" max="'+T+'" onchange="OB.start=this.value||T"><label class="ck" style="margin-top:14px"><input type="checkbox" '+(OB.travel?'checked':'')+' onchange="OB.travel=this.checked"> I travel often</label><p style="margin:14px 0 0"><button class="big" onclick="begin()">Build my '+R0.short+' coach</button></p></section><footer>No names, phone numbers or personal data are collected. Everything stays in this browser.</footer></div></div></div>'}
+function vOnboard(){return OB.step=='setup'?vSetup():vPick()}
+
+function setTab(t){tab=t;render();window.scrollTo(0,0)}
+function render(){var a=document.getElementById('app');
+ document.documentElement.setAttribute('data-reg',S?S.reg:(OB.step=='setup'?OB.reg:'none'));
+ if(!S){a.innerHTML=vOnboard();return}
+ var v={today:vToday,journey:vJourney,progress:vProgress,ask:vAsk,plan:vPlan}[tab]();
+ var N=[['today','Today'],['journey','Journey'],['progress','Progress'],['ask','Ask'],['plan','My plan']];
+ a.innerHTML='<div class="shell" data-tab="'+tab+'">'+topbar('<nav aria-label="Sections">'+N.map(function(n){return '<button class="'+(tab==n[0]?'on':'')+'" onclick="setTab(\''+n[0]+'\')">'+n[1]+'</button>'}).join('')+'</nav><div class="who">'+RG().name+' · '+(loyal()?'Month '+Math.floor(diff(S.start,T)/30):'Week '+wk())+'</div>')+'<div class="layout">'+side()+'<div class="content">'+v+'<footer>'+(tab=='plan'?'':'RegimenCoach is a prototype. Guidance is general, not medical advice. ')+'<a href="#" onclick="if(confirm(\'Start over and clear data on this device?\')){S=null;LV={};OB.step=\'pick\';try{localStorage.removeItem(KEY)}catch(e){}render()}return false">Start over</a></footer></div></div></div>';
+ grow(S.reg)}
+render();
+</script>
+</body>
+</html>
